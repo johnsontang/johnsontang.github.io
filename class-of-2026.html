@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Every Brilliant Thing — Class of 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cormorant+SC:wght@300;400&family=DM+Mono:wght@300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --chalk: #f0ece4;
+  --chalk-dim: rgba(240,236,228,0.55);
+  --board: #1e2220;
+  --board-mid: #252a27;
+  --tape: #c97118;
+  --reveal-bg: #1a1e1c;
+  --name-color: #9eb89a;
+  --bar-color: #111410;
+  --bar-hover: #1c2019;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--board);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(255,255,255,0.018) 28px,
+      rgba(255,255,255,0.018) 29px
+    );
+  color: var(--chalk);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+  min-height: 100vh;
+  padding: 0 0 120px;
+}
+
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 80px 24px 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--tape);
+  margin-bottom: 20px;
+  opacity: 0.85;
+}
+
+.hero-title {
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(28px, 6vw, 52px);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--chalk);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.hero-sub {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--chalk-dim);
+  letter-spacing: 0.5px;
+}
+
+/* ── CONTENT ── */
+.content {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 64px 28px 0;
+}
+
+/* ── PROSE ── */
+.prose {
+  font-size: clamp(17px, 2.2vw, 20px);
+  line-height: 1.85;
+  color: var(--chalk);
+  margin-bottom: 12px;
+}
+
+.prose em {
+  font-style: italic;
+  color: rgba(240,236,228,0.75);
+}
+
+.prose strong {
+  font-weight: 400;
+}
+
+.like-intro {
+  font-size: clamp(16px, 2vw, 18px);
+  font-style: italic;
+  color: var(--chalk-dim);
+  margin: 40px 0 24px;
+  display: block;
+}
+
+.section-break {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  margin: 56px 0;
+}
+
+/* ── STUDENT ENTRY ── */
+.student-block {
+  margin: 20px 0;
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 0 16px;
+  align-items: center;
+}
+
+.student-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--name-color);
+  padding-top: 10px;
+  text-align: right;
+  opacity: 0.9;
+}
+
+.quote-wrap {
+  position: relative;
+}
+
+.quote-text {
+  font-size: clamp(16px, 2vw, 18px);
+  font-style: italic;
+  line-height: 1.6;
+  color: rgba(240,236,228,0.88);
+  padding: 8px 0;
+  user-select: none;
+}
+
+/* The redaction bar */
+.redact {
+  position: absolute;
+  inset: 0;
+  background: var(--bar-color);
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 14px;
+  transition: background 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.redact:hover {
+  background: var(--bar-hover);
+}
+
+.redact-hint {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.18);
+  transition: color 0.15s ease;
+  pointer-events: none;
+}
+
+.redact:hover .redact-hint {
+  color: rgba(255,255,255,0.32);
+}
+
+/* revealed state */
+.redact.revealed {
+  animation: unredact 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes unredact {
+  0%   { opacity: 1; transform: scaleX(1); }
+  60%  { opacity: 0.3; transform: scaleX(1.02); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+/* ── CLOSING ── */
+.closing {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.closing .prose {
+  font-size: clamp(17px, 2.2vw, 20px);
+}
+
+.signing {
+  margin-top: 56px;
+  font-family: 'Cormorant SC', serif;
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: var(--chalk-dim);
+  font-style: normal;
+}
+
+/* ── HINT BAR ── */
+.global-hint {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(18,20,17,0.92);
+  backdrop-filter: blur(8px);
+  padding: 14px 24px;
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: rgba(240,236,228,0.3);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  transition: opacity 0.6s ease;
+  z-index: 100;
+}
+
+.global-hint.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── FADE IN ── */
+.content > * {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadein 0.7s ease forwards;
+}
+
+.student-block:nth-child(1)  { animation-delay: 0.05s; }
+.student-block:nth-child(2)  { animation-delay: 0.1s; }
+.student-block:nth-child(3)  { animation-delay: 0.15s; }
+.student-block:nth-child(4)  { animation-delay: 0.2s; }
+.student-block:nth-child(5)  { animation-delay: 0.25s; }
+.student-block:nth-child(6)  { animation-delay: 0.3s; }
+.student-block:nth-child(7)  { animation-delay: 0.35s; }
+.student-block:nth-child(8)  { animation-delay: 0.4s; }
+.student-block:nth-child(9)  { animation-delay: 0.45s; }
+.student-block:nth-child(10) { animation-delay: 0.5s; }
+
+@keyframes fadein {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ── LIGHT MODE ── */
+body.light {
+  --chalk: #1a1c19;
+  --chalk-dim: rgba(26,28,25,0.55);
+  --board: #faf8f4;
+  --board-mid: #f0ece4;
+  --tape: #c97118;
+  --name-color: #5a7a56;
+  --bar-color: #1a1c19;
+  --bar-hover: #2c2f2a;
+  background-image: none;
+  background-color: var(--board);
+}
+body.light .prose { color: var(--chalk); }
+body.light .prose em { color: rgba(26,28,25,0.6); }
+body.light .hero { border-bottom-color: rgba(0,0,0,0.08); }
+body.light .hero-title { color: var(--chalk); }
+body.light .hero-sub { color: var(--chalk-dim); }
+body.light .section-break { background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent); }
+body.light .closing { border-top-color: rgba(0,0,0,0.08); }
+body.light .signing { color: var(--chalk-dim); }
+body.light .quote-text { color: rgba(26,28,25,0.82); }
+body.light .redact { background: #c97118; }
+body.light .redact:hover { background: #b5641a; }
+body.light .redact-hint { color: rgba(255,255,255,0.6); }
+body.light .redact:hover .redact-hint { color: rgba(255,255,255,0.9); }
+body.light .global-hint {
+  background: rgba(245,241,234,0.95);
+  color: rgba(26,28,25,0.35);
+  border-top-color: rgba(0,0,0,0.07);
+}
+
+/* ── TOGGLE BUTTON ── */
+#theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 200;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(240,236,228,0.45);
+  transition: all 0.25s ease;
+  backdrop-filter: blur(4px);
+}
+#theme-toggle:hover {
+  color: rgba(240,236,228,0.8);
+  border-color: rgba(255,255,255,0.4);
+}
+body.light #theme-toggle {
+  border-color: rgba(0,0,0,0.15);
+  color: rgba(26,28,25,0.45);
+}
+body.light #theme-toggle:hover {
+  color: rgba(26,28,25,0.8);
+  border-color: rgba(0,0,0,0.35);
+}
+
+/* ── MOBILE ── */
+@media (max-width: 520px) {
+  .student-block {
+    grid-template-columns: 1fr;
+    gap: 4px 0;
+  }
+  .student-name {
+    text-align: left;
+    padding-top: 0;
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+<body>
+
+<button id="theme-toggle" aria-label="Toggle light mode">Light</button>
+<header class="hero">
+  <p class="hero-eyebrow">SVA MFA Interaction Design &nbsp;·&nbsp; Thesis 2025–26</p>
+  <h1 class="hero-title">Inspo: A Letter for the Class of 2026</h1>
+  <p class="hero-sub">April 21, 2026</p>
+</header>
+
+<main class="content">
+
+  <p class="prose">Dear Class of 2026,</p>
+
+  <p class="prose">I want to start by telling you what I see in each of you, even if you may not see it yourself.</p>
+
+  <p class="prose">I see each of you as whole. Capable. Creative. You already have what you need to move forward in wherever life takes you, and if you don't have it, you have the means to figure out how to get it.</p>
+
+  <p class="prose">I know this because I've seen you prove it. Like&hellip;</p>
+
+  <div class="student-block">
+    <span class="student-name">Issa</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Losing motivation, but still showing up and sitting in the same seat, week after week.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="student-block">
+    <span class="student-name">Yuval</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Navigating through hard times by going straight through them, not around.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="student-block">
+    <span class="student-name">Hope</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Finding confidence in myself when work, home, and love are all shaken at once.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <p class="prose" style="margin-top:48px;">On day 1 of Thesis, I asked each of you to show up — for your instructors, for each other, and most importantly for yourself. And you did.</p>
+
+  <div class="section-break"></div>
+
+  <p class="prose">I never get bored of teaching because I get to learn from my students, from each of you. What I love about this work — about <em>your</em> work — is how it inspires me to see the world differently. Like&hellip;</p>
+
+  <div class="student-block">
+    <span class="student-name">Sena</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Experiencing a game without sound, yet with the same felt richness.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="student-block">
+    <span class="student-name">Soomin</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Sensing your way through a neighborhood, not just passing through it.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="student-block">
+    <span class="student-name">Atisha</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Seeing the world through the eyes of a cat.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <p class="prose" style="margin-top:48px;">And you showed me that impactful design can come from being unafraid to bring your unique self to the work. Like&hellip;</p>
+
+  <div class="student-block">
+    <span class="student-name">Xiaojie</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Protecting the quiet struggles of being a star.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="student-block">
+    <span class="student-name">Naomi</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Championing equality for my community.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="student-block">
+    <span class="student-name">Sally</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Bridging architecture, interaction design, and food.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="student-block">
+    <span class="student-name">Ziheng</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Because even people with unpredictable schedules deserve predictable six-pack abs.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="section-break"></div>
+
+  <p class="prose">And it wasn't just your work that inspired. You reminded me to&hellip;</p>
+
+  <div class="student-block">
+    <span class="student-name">Sihan</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Feel deeply.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="student-block">
+    <span class="student-name">Fiona</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Dance like no one's watching.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="student-block">
+    <span class="student-name">Nicole</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Live the bigger life.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  
+
+  <div class="section-break"></div>
+
+  <p class="prose">Now, I am genuinely looking forward to a long summer break from teaching. I won't pretend otherwise because this job can be draining for me. But my word of the year is <em>&#8220;presence&#8221;</em> and right now, I'm sitting with what matters like&hellip;</p>
+
+  <div class="student-block">
+    <span class="student-name">Jeremie</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Sitting at a table together.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="student-block">
+    <span class="student-name">Yinyin</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Telling stories we wrote with each other, inside these walls.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="student-block">
+    <span class="student-name">Ying</span>
+    <div class="quote-wrap">
+      <p class="quote-text">Knowing that this time together was always meant to end, and that's okay.</p>
+      <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+    </div>
+  </div>
+
+  <div class="section-break"></div>
+
+  <div class="closing">
+    <p class="prose">In closing, I don't know what your futures hold. But like I said — I see you as whole, capable, and creative. I know you'll be OK because you've shown me&hellip;</p>
+
+    <div class="student-block" style="margin-top:32px;">
+      <span class="student-name">Yue</span>
+      <div class="quote-wrap">
+        <p class="quote-text">Courage to leave what's comfortable to find what's possible.</p>
+        <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+      </div>
+    </div>
+
+    <div class="student-block">
+      <span class="student-name">Nikki</span>
+      <div class="quote-wrap">
+        <p class="quote-text">Career options aren't defined by this program.</p>
+        <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+      </div>
+    </div>
+
+    <div class="student-block">
+      <span class="student-name">Chris</span>
+      <div class="quote-wrap">
+        <p class="quote-text">Even if jT still doesn't totally know what Chris built, jT was never worried because the product was never the point for Chris.</p>
+        <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+      </div>
+    </div>
+
+    <p class="prose" style="margin-top:48px;">And always chase your curiosity because&hellip;</p>
+
+    <div class="student-block">
+      <span class="student-name">Nanki</span>
+      <div class="quote-wrap">
+        <p class="quote-text">The dream job might just be to keep being a student — forever.</p>
+        <div class="redact"><span class="redact-hint">tap to reveal</span></div>
+      </div>
+    </div>
+
+    <p class="prose" style="margin-top:56px;">Dear class of 2026, thanks for being on my inspo.</p>
+
+    <p class="signing">— jT</p>
+  </div>
+
+</main>
+
+<div class="global-hint" id="hint">tap the dark bars to reveal each student's line</div>
+
+<script>
+(function() {
+  var bars   = document.querySelectorAll('.redact');
+  var hint   = document.getElementById('hint');
+  var revealed = 0;
+
+  bars.forEach(function(bar) {
+    function reveal() {
+      if (bar.classList.contains('revealed')) return;
+      bar.classList.add('revealed');
+      revealed++;
+      if (revealed === 1) {
+        hint.classList.add('hidden');
+      }
+    }
+    bar.addEventListener('click', reveal);
+    bar.addEventListener('touchend', function(e) {
+      e.preventDefault();
+      reveal();
+    });
+  });
+
+  // hide hint after 5s anyway
+  setTimeout(function() {
+    hint.classList.add('hidden');
+  }, 5000);
+})();
+</script>
+
+
+<script>
+(function() {
+  var btn = document.getElementById('theme-toggle');
+  var dark = true;
+  btn.addEventListener('click', function() {
+    dark = !dark;
+    document.body.classList.toggle('light', !dark);
+    btn.textContent = dark ? 'Light' : 'Dark';
+  });
+})();
+</script>
+
+</body>
+</html>
